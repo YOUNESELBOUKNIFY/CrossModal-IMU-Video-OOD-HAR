@@ -43,13 +43,8 @@ class SigmoidContrastiveLoss(nn.Module):
         # Create labels: diagonal elements are positive pairs (1), others negative (-1)
         labels = 2 * torch.eye(batch_size, device=logits.device) - 1
         
-        # Sigmoid loss: -log(sigmoid(z_ij * logits_ij))
-        # Équivalent à: log(1 + exp(-z_ij * logits_ij))
-        loss = F.binary_cross_entropy_with_logits(
-            logits * labels,
-            (labels + 1) / 2,  # convert {-1, 1} to {0, 1}
-            reduction='mean'
-        )
+        # Sigmoid loss (SigLIP): -log(sigmoid(z_ij * logits_ij))
+        loss = -F.logsigmoid(labels * logits).mean()
         
         return loss
 

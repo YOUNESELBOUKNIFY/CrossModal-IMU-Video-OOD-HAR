@@ -79,7 +79,10 @@ class IMUEncoder(nn.Module):
         
         # Positional encoding
         max_patches = (config.data.imu_window_size - self.patch_size) // self.stride + 1
-        self.pos_encoding = nn.Parameter(torch.randn(1, max_patches + 1, self.d_model))
+        # un token par patch ET par canal, plus le CLS
+        self.pos_encoding = nn.Parameter(
+            torch.randn(1, self.in_channels * max_patches + 1, self.d_model)
+        )
         
         # Transformer encoder
         encoder_layer = nn.TransformerEncoderLayer(
