@@ -133,6 +133,7 @@ class FewShotEvaluator:
         Returns:
             DataFrame avec résultats
         """
+        import copy
         from src.data.datasets import FewShotSampler, IMUClassificationDataset, DataLoader
         from src.models.models import IMUClassifier
         from src.train.trainer import ClassificationTrainer
@@ -163,7 +164,7 @@ class FewShotEvaluator:
                 # Linear probing
                 print("  Linear probing...")
                 model_probe = IMUClassifier(
-                    pretrained_encoder,
+                    copy.deepcopy(pretrained_encoder),
                     self.config,
                     freeze_encoder=True
                 )
@@ -180,7 +181,7 @@ class FewShotEvaluator:
                 # Full finetuning
                 print("  Full finetuning...")
                 model_ft = IMUClassifier(
-                    pretrained_encoder,
+                    copy.deepcopy(pretrained_encoder),
                     self.config,
                     freeze_encoder=False
                 )
